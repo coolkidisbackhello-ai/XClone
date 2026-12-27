@@ -521,10 +521,10 @@ fun ProxyManagerScreen(vm: XCloneViewModel, initialCloneId: String?) {
             }
 
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedButton(Modifier.weight(1f), onClick = { vm.testProxyConfig(buildConfig()) }, shape = RoundedCornerShape(12.dp)) {
+                OutlinedButton(modifier = Modifier.weight(1f), onClick = { vm.testProxyConfig(buildConfig()) }, shape = RoundedCornerShape(12.dp)) {
                     Icon(Icons.Rounded.Speed, null); Spacer(Modifier.width(6.dp)); Text("Test Proxy")
                 }
-                Button(Modifier.weight(1f), onClick = { vm.saveProxyForClone(clone, buildConfig()) }, shape = RoundedCornerShape(12.dp)) {
+                Button(modifier = Modifier.weight(1f), onClick = { vm.saveProxyForClone(clone, buildConfig()) }, shape = RoundedCornerShape(12.dp)) {
                     Icon(Icons.Rounded.Save, null); Spacer(Modifier.width(6.dp)); Text("Save Proxy")
                 }
             }
@@ -591,7 +591,7 @@ fun ShizukuSettingsScreen(vm: XCloneViewModel) {
                 if (status.shizukuVersion > 0) Text("Versi API Shizuku: ${status.shizukuVersion} • UID: ${status.privilegeUid}", style = MaterialTheme.typography.bodySmall, color = XAccent)
                 Spacer(Modifier.height(6.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Button(Modifier.weight(1f), onClick = { vm.shizukuManager.requestPermissionOrConnect() }) {
+                    Button(modifier = Modifier.weight(1f), onClick = { vm.shizukuManager.requestPermissionOrConnect() }) {
                         Icon(Icons.Rounded.Link, null); Spacer(Modifier.width(6.dp)); Text("Connect Shizuku")
                     }
                     OutlinedButton(onClick = { vm.shizukuManager.refreshStatus(); vm.refreshProfiles() }) { Icon(Icons.Rounded.Refresh, null) }
